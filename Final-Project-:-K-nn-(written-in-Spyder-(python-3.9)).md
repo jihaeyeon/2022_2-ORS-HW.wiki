@@ -39,7 +39,7 @@ X = I.reshape((600*650, 3))   #data matrix    # (i*j, k)
 
 # 1. data select ##############################################################
 
-# 1-1. xy coordinate - 100 data -----------------------------------------------
+# 1-1. xy coordinate - 100 data ---------------------------------
 fname_excel = './data_xy.xlsx'
 
 df = pd.read_excel(fname_excel, header=0)
