@@ -61,7 +61,7 @@ xy_road = dff[:,13].astype(int)
 y_road = 4*np.ones([100,1]) # y=4 : 길 
 y_road = np.where(y_road==4, 'road', y_road).astype(str)         # y=3 은 road 로 바꾸기
 
-# 추가 25 data select ---------------------------------------------------------
+## 추가 25 data select ---------------------------------------------------------
 
 xy2_flower = dff[:25,18].astype(int)
 y2_flower = np.ones([25,1]).astype(int)
