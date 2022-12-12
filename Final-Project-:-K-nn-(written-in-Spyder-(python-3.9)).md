@@ -22,7 +22,7 @@ from scipy.spatial import distance_matrix
 import pandas as pd
 
 # x,y 좌표 -> excel data
-# 0. data import ##############################################################
+# 0. data import ###############################################
 fname_img = "jeju_data.bmp"
 os.path.isfile(fname_img)
 
