@@ -61,7 +61,7 @@ xy_road = dff[:,13].astype(int)
 y_road = 4*np.ones([100,1]) # y=4 : 길 
 y_road = np.where(y_road==4, 'road', y_road).astype(str)         # y=3 은 road 로 바꾸기
 
-## 추가 25 data select ---------------------------------------------------------
+## 추가 25 data select --------------------------------------------
 
 xy2_flower = dff[:25,18].astype(int)
 y2_flower = np.ones([25,1]).astype(int)
@@ -86,7 +86,7 @@ X_RGB_green = X[xy_green]    # 녹지
 X_RGB_house = X[xy_house]    # 건물
 X_RGB_road = X[xy_road]      # 길 
 
-# 추가 25 data select ---------------------------------------------------------
+# 추가 25 data select --------------------------------------------
 X2_RGB_flower = X[xy2_flower]
 X2_RGB_green = X[xy2_green].astype(int)
 X2_RGB_house = X[xy2_house].astype(int)
@@ -98,7 +98,7 @@ y2 = np.concatenate((y_flower, y_green, y_house, y_road, y2_flower, y2_green, y2
 rgb2 = np.concatenate((X_RGB_flower, X_RGB_green, X_RGB_house, X_RGB_road, X2_RGB_flower, X2_RGB_green, X2_RGB_house, X2_RGB_road),axis=0).astype(int)
 
 
-# 1-5.Distance matrix #########################################################
+# 1-5.Distance matrix ########################################
 
 D=distance_matrix(rgb2, rgb2)                          # select 한 point의 모든 rbg 에 대해 distance 계산 및 matrix 생성
 ind_sort = np.argsort(D)                               # 각 행 마다 D의 값이 작은 순서 대로 해당 index 를 출력 
@@ -116,14 +116,14 @@ ind_nearest= ind_sort[:,1:4]                           #[:, k] sort 분류 후 �
 result = y2[ind_nearest]
 
 
-# 학습데이터 확인 ---------------------------------------------------------------
+# 학습데이터 확인 --------------------------------------------------
 
 result_flower = result[0:100,:]   # Index 0 ~ 99
 result_green = result[100:200,:]  # Index 100 ~ 199
 result_house = result[200:300,:]  # Index 200 ~ 299
 result_road = result[300:400,:]   # Index 300 ~ 399
 
-# 검증데이터 확인 ---------------------------------------------------------------
+# 검증데이터 확인 --------------------------------------------------
 knn_result_flower = result[400:425,:] # Index 400 ~ 424
 knn_result_green = result[425:450,:]  # Index 425 ~ 449
 knn_result_house = result[450:475,:]  # Index 450 ~ 474
